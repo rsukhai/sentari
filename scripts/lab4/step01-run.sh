@@ -2,7 +2,8 @@
 # Лаб. 4, крок 01: прогін характеризаційних тестів у форку. Запускає ВЛАСНИК у своєму терміналі.
 #
 #   bash ~/sentari/scripts/lab4/step01-run.sh observe   # етап 1: хибні очікування, падіння показують правду
-#   bash ~/sentari/scripts/lab4/step01-run.sh verify    # етап 2: набір має бути зеленим на незміненому коді
+#   bash ~/sentari/scripts/lab4/step01-run.sh verify    # етап 2: у дифі лише тести, набір зелений
+#   bash ~/sentari/scripts/lab4/step01-run.sh coverage  # покриття c8 (nyc проєкту на ESM не працює)
 #
 # Журнал: ~/lab4-step01-output/<режим>.log (дослівно, з кодами виходу). Нічого не встановлюється.
 set -u
@@ -40,14 +41,18 @@ case "$MODE" in
     run git diff --name-only "$BASE"
     # 2. прогін на незміненому коді
     run npm test
-    # 3. покриття області: nyc уже є в проєкті
-    run npx nyc --reporter=text --exclude '**/*.test.{ts,js}' npm run test:unit
     # 4. час останньої зміни тестів
     run git log --oneline -- src/breaker/SamplingBreaker.test.ts
     run git status --short
     ;;
+  coverage)
+    # nyc проєкту на ESM-збірці дає 0% скрізь (див. журнал verify), тому c8 за таблицею лабораторної.
+    # --all=false: лише файли, які реально завантажено тестами; звіт у консоль, нічого не пишемо в форк.
+    run npx --yes c8@12.0.0 --reporter=text --all=false npx mocha
+    run git status --short
+    ;;
   *)
-    echo "Режим: observe | verify"; exit 2 ;;
+    echo "Режим: observe | verify | coverage"; exit 2 ;;
 esac
 
 echo
