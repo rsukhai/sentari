@@ -44,7 +44,7 @@ npx --yes madge@8.0.0 --extensions ts --ts-config tsconfig.json --circular src
 npx --yes dependency-cruiser@18.7.0 --no-config --ts-config tsconfig.json --output-type text src/breaker src/CircuitBreakerPolicy.ts
 ```
 
-Звіт: у [traces/step00-protocol.log](traces/step00-protocol.log), розділ 10. Окремих файлів звіту у форку поки немає: вони містять лише назви файлів, але форк я не змінював і нічого в нього не пушив.
+Звіт: у [traces/step00-protocol.log](traces/step00-protocol.log), розділ 10. Окремих файлів звіту залежностей у форку немає: вивід інструментів записано в журнал протоколу, а у форк запушено лише гілки кроків 01–02.
 
 - `SamplingBreaker.ts` імпортує: `../CircuitBreakerPolicy.ts` (значення enum `CircuitState`) і `Breaker.ts` (інтерфейс `IBreaker`).
 - `SamplingBreaker.ts` імпортується з: `Breaker.ts` (повторний експорт) і власного тесту; через `Breaker.ts` він потрапляє в публічний `src/index.ts`. У коді `src/` його ніхто не створює, його передає користувач бібліотеки.

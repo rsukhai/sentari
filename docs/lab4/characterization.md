@@ -2,8 +2,8 @@
 
 - Дата: 2026-12-02 · форк: https://github.com/rsukhai/cockatiel · нульова точка: `7d53faff11ebe4d892b17b85135f7dbeb86cfd78`
 - Область: **`SamplingBreaker`** (`src/breaker/SamplingBreaker.ts`): як опція `minimumRps` перетворюється на внутрішній поріг і як цей поріг, разом із порогом відмов, вирішує, чи `failure()` відкриває ланцюг; вхід — опції `{ threshold, duration, minimumRps? }` і послідовність викликів `success()` / `failure()` зі станом ланцюга, вихід — збережений `minimumRpms` і булеве значення з `failure()`.
-- Коміти з тестами у форку (гілка `lab4/characterization`): `cbfd391` (8 тестів) і `dd5c538` (ще 2 після мутаційного прогону). Сам файл: `src/breaker/SamplingBreaker.characterization.test.ts`.
-- **Стан публікації: коміти форка поки лише локальні** (на машині власника), на GitHub не запушені. Тому посилань `https://github.com/rsukhai/cockatiel/commit/<sha>` на цей момент у мережі немає; вони з'являться після дозволу на push, SHA вже зафіксовані.
+- Коміти з тестами у форку (гілка [`lab4/characterization`](https://github.com/rsukhai/cockatiel/tree/lab4/characterization)): [`cbfd391`](https://github.com/rsukhai/cockatiel/commit/cbfd391fb2faf31163b4fb891ef63176a8da8443) (8 тестів) і [`dd5c538`](https://github.com/rsukhai/cockatiel/commit/dd5c538da94379c2686df1c1361a493dbb3efdd4) (ще 2 після мутаційного прогону). Сам файл: `src/breaker/SamplingBreaker.characterization.test.ts`.
+- Стан публікації: коміти форка запушено 2026-12-02; існування кожного коміту й гілки перевірено через GitHub API.
 
 ## 1. Що було з тестами до мене
 
@@ -68,7 +68,7 @@
 | Не скомпілювалось (не рахуються) | 15 | 15 |
 | Оцінка | 97,30% | 100,00% |
 
-Звіти (у **форку**, бо містять фрагменти чужого коду): гілка `lab4/tools`, `reports/mutation-run1/` (коміт `4006fe5`) і `reports/mutation-run2/` (коміт `e0027ba`), по два файли (`mutation.json`, `mutation.html`). **Коміти локальні, не запушені**, тож посилань у мережі поки немає.
+Звіти (у **форку**, бо містять фрагменти чужого коду): [`reports/mutation-run1/`](https://github.com/rsukhai/cockatiel/tree/4006fe5caca012a202318fdb8ce33e9fbfeee623/reports/mutation-run1) (коміт [`4006fe5`](https://github.com/rsukhai/cockatiel/commit/4006fe5caca012a202318fdb8ce33e9fbfeee623)) і [`reports/mutation-run2/`](https://github.com/rsukhai/cockatiel/tree/e0027baeae126e01ebfbb0d1cc53b9fafdf42afd/reports/mutation-run2) (коміт [`e0027ba`](https://github.com/rsukhai/cockatiel/commit/e0027baeae126e01ebfbb0d1cc53b9fafdf42afd)), по два файли (`mutation.json`, `mutation.html`). У звітах Stryker є локальні шляхи на кшталт `/Users/<ім'я>/…`, їх згенерував інструмент.
 
 | вижилий мутант (файл#рядок, що змінено) | що зробив |
 |---|---|
