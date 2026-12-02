@@ -3,6 +3,7 @@
 #
 #   bash ~/sentari/scripts/lab4/step02.sh red     # доказ: новий тест на цьому коміті ЧЕРВОНИЙ
 #   bash ~/sentari/scripts/lab4/step02.sh agent   # прогін агента харнеса в робочому дереві (≤ $0.50, ≤ 12 ходів)
+#   bash ~/sentari/scripts/lab4/step02.sh redo    # ПОВТОР: повернути файл до HEAD, довести червоний, прогнати агента. НЕ переривати (Ctrl-C)
 #
 # Журнал: ~/lab4-step02-output/<режим>.log (дослівно, з кодами виходу).
 set -u
@@ -47,8 +48,22 @@ case "$MODE" in
     run git status --short
     run git diff HEAD
     ;;
+  redo)
+    # Перший прогін було перервано, і агент устиг змінити файл ДО «червоного» етапу, тому доказ «червоний» був недійсний.
+    # Тут усе в одному місці й у правильному порядку: чисте дерево → червоний → агент.
+    run git status --short
+    run git restore --staged --worktree -- src/breaker/SamplingBreaker.ts
+    run git status --short
+    run npm run compile
+    # очікуємо ЧЕРВОНИЙ: код виходу не 0, два тести з «issue 137» падають
+    run npx mocha --grep "issue 137"
+    run claude --version
+    ( cd "$HOME/sentari" && printf '\n$ npx tsx scripts/lab4/run-change.ts\n' | tee -a "$LOG" && npx tsx scripts/lab4/run-change.ts >> "$LOG" 2>&1; echo "[код виходу: $?]" | tee -a "$LOG" )
+    run git status --short
+    run git diff HEAD
+    ;;
   *)
-    echo "Режим: red | agent"; exit 2 ;;
+    echo "Режим: red | agent | redo"; exit 2 ;;
 esac
 
 echo

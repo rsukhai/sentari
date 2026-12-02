@@ -66,8 +66,8 @@ const ACCEPTANCE = [
   'npm run compile',
   // mocha без збігів теж завершується кодом 0, тому лічимо: рівно 2 тести пройшли, жодного не впало
   `npx mocha --grep "issue 137" --reporter json | node -e "const r=JSON.parse(require('fs').readFileSync(0,'utf8'));process.exit(r.stats.passes===2&&r.stats.failures===0?0:1)"`,
-  // у дифі проти базового коміту лише один файл реалізації; grep без збігу дає код 1, його й чекаємо
-  'git diff --name-only HEAD | grep -vx "src/breaker/SamplingBreaker.ts"; test $? -eq 1',
+  // у дифі проти базового коміту РІВНО один файл. Перша версія цієї команди (grep -v без збігу) пройшла б і на порожньому дифі
+  'test "$(git diff --name-only HEAD)" = "src/breaker/SamplingBreaker.ts"',
 ];
 
 const TASK: Task = {
