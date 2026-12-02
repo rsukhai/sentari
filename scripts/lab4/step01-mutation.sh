@@ -3,6 +3,7 @@
 #
 #   bash ~/sentari/scripts/lab4/step01-mutation.sh install   # один раз: ставить Stryker на гілці lab4/tools
 #   bash ~/sentari/scripts/lab4/step01-mutation.sh run       # сам прогін; тривалість міряється і пишеться в журнал
+#   bash ~/sentari/scripts/lab4/step01-mutation.sh run2      # повторний ПОВНИЙ прогін (--force) після нових тестів
 #
 # Журнал: ~/lab4-step01-output/mutation-<режим>.log. Залежності ставляться ЛИШЕ на гілці lab4/tools:
 # вона не зливається, тож package.json і lock-файл кроку 02 лишаються чужими, як були.
@@ -46,8 +47,15 @@ case "$MODE" in
     run ls -la reports/mutation
     run git status --short
     ;;
+  run2)
+    # --force: перерахувати всіх мутантів, а не лише змінених за incremental-файлом, щоб число було порівнянним
+    run git status --short
+    run npx stryker run --force
+    run ls -la reports/mutation
+    run git status --short
+    ;;
   *)
-    echo "Режим: install | run"; exit 2 ;;
+    echo "Режим: install | run | run2"; exit 2 ;;
 esac
 
 echo
