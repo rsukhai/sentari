@@ -57,22 +57,22 @@ run grep -n "run:" .github/workflows/ci.yml
 
 section "7. історія: що змінювалося найчастіше"
 git log --format=format: --name-only | grep -v '^$' | sort | uniq -c | sort -rn | head -10 | tee -a "$LOG"
-run git log --follow --format='%h %ad %an %s' --date=short -- src/RetryPolicy.ts
-run git log --follow --format='%h %ad %an %s' --date=short -- src/Policy.ts
+run git log --follow --format='%h %ad %an %s' --date=short -- src/breaker/SamplingBreaker.ts
+run git log --follow --format='%h %ad %an %s' --date=short -- src/CircuitBreakerPolicy.ts
 run git log --format='%h %ad %s' --date=short --grep='prettier\|format\|reformat\|style'
 
 section "8. історія: хто написав ці рядки (-w ігнорує пробіли, -C — переноси)"
-run git blame -w -C -L "1,60" --date=short -- src/RetryPolicy.ts
+run git blame -w -C -L "60,130" --date=short -- src/breaker/SamplingBreaker.ts
 
 section "9. версії інструментів: спершу --help (прапорців не вгадуємо)"
 run npx --yes dependency-cruiser@18.7.0 --help
 run npx --yes madge@8.0.0 --help
 run npx --yes jscpd@5.4.2 --help
 
-section "10. карта залежностей модуля src/RetryPolicy.ts і src/backoff"
-run npx --yes dependency-cruiser@18.7.0 --no-config --ts-config tsconfig.json --output-type text src/RetryPolicy.ts src/backoff
+section "10. карта залежностей модуля зміни: src/breaker і src/CircuitBreakerPolicy.ts"
+run npx --yes dependency-cruiser@18.7.0 --no-config --ts-config tsconfig.json --output-type text src/breaker src/CircuitBreakerPolicy.ts
 run npx --yes madge@8.0.0 --extensions ts --ts-config tsconfig.json --circular src
-run npx --yes madge@8.0.0 --extensions ts --ts-config tsconfig.json src/RetryPolicy.ts
+run npx --yes madge@8.0.0 --extensions ts --ts-config tsconfig.json src/breaker/SamplingBreaker.ts
 
 section "11. дублювання коду (нічого не виправляємо)"
 run npx --yes jscpd@5.4.2 src --reporters console --ignore "**/*.test.ts"
