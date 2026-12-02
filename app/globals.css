@@ -39,3 +39,126 @@ kbd,
 samp {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }
+
+/* ---------- /obd: демо курсової ---------- */
+.obd {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.obd h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.obd h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+}
+.obd-eyebrow,
+.obd-note,
+.obd-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.obd-lead {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+.obd-card {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+.obd-card fieldset {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.obd-card label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.obd-card input,
+.obd-card select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.obd-card button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #06121c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.obd-card button.secondary,
+.obd-hint button {
+  background: transparent;
+  color: var(--accent);
+}
+.obd-card button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.obd-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.obd-error {
+  color: #ffb4a8;
+  border-color: #7a3328;
+}
+.obd-badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.obd-badge.ok {
+  color: #7be0a0;
+}
+.obd-badge.soon {
+  color: #ffd27a;
+}
+.obd-badge.stop {
+  color: #ff8f80;
+}
+.obd-badge.refused {
+  color: var(--muted);
+}
+.obd-fault {
+  margin-right: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--bg);
+}
+.obd-explanation {
+  white-space: pre-wrap;
+}
+.obd-stats {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.obd a {
+  color: var(--accent);
+}

@@ -35,6 +35,9 @@ export default function HomePage() {
       <p>
         <a href="/api/health">Стан сервісу</a>
       </p>
+      <p>
+        <a href="/obd">Sentari OBD — демо курсової</a>
+      </p>
     </main>
   );
 }
