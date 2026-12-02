@@ -215,3 +215,29 @@ describe('патч рахується від стартового коміту (
     expect(patch).toContain('зроблено агентом');
   });
 });
+
+describe('патч у дереві з ігнорованим node_modules (знахідка Лаб. 4, крок 02, чужий проєкт)', () => {
+  it('git add з виключенням ігнорованої теки повертає код 1, але патч не мусить бути порожнім', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const fs = await import('node:fs');
+    const repo = fs.mkdtempSync(join(tmpdir(), 'ignored-nm-'));
+    const git = (...a: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: repo, encoding: 'utf8' });
+    git('init', '-q');
+    fs.writeFileSync(join(repo, '.gitignore'), 'node_modules\n');
+    fs.writeFileSync(join(repo, 'a.txt'), 'база\n');
+    git('add', '.');
+    git('commit', '-q', '-m', 'base');
+    // ігнорована тека реально існує, як після `npm ci` у чужому проєкті
+    fs.mkdirSync(join(repo, 'node_modules', 'pkg'), { recursive: true });
+    fs.writeFileSync(join(repo, 'node_modules', 'pkg', 'x.js'), '// залежність\n');
+    const runner: AgentRunner = () => {
+      fs.writeFileSync(join(repo, 'a.txt'), 'змінено агентом\n');
+      return { exitCode: 0, stdout: '', stderr: '' };
+    };
+    const rec = runTask(task, { runner, agentPath: 'fake', worktree: repo, outDir: fs.mkdtempSync(join(tmpdir(), 'out-')), check: () => [{ cmd: 'x', exit: 0 }] });
+    const patch = fs.readFileSync(join(rec.artifact_dir, 'patch.diff'), 'utf8');
+    expect(patch).toContain('+++ b/a.txt');
+    expect(patch).toContain('змінено агентом');
+    expect(patch).not.toContain('node_modules');
+  });
+});

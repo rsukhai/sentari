@@ -250,7 +250,14 @@ function startRevision(worktree: string): string | null {
 function collectPatch(worktree: string, startRev: string | null): string {
   try {
     // спершу add -A: `git diff` без індексу НЕ показує нових файлів, а «дописати тест» саме новий файл і створює
-    execFileSync('git', ['add', '-A', '--', '.', ...NOT_PART_OF_PATCH], { cwd: worktree, stdio: 'ignore' });
+    // Код виходу add НЕ означає, що індекс не оновлено: коли виключення в pathspec вказує на теку, ігноровану .gitignore
+    // (node_modules після `npm ci` у чужому проєкті), git друкує «paths are ignored» і повертає 1, але файли вже додано.
+    // Раніше виняток тут обнуляв патч (знахідка Лаб. 4, крок 02), тому помилку add ковтаємо, а диф рахуємо в будь-якому разі.
+    try {
+      execFileSync('git', ['add', '-A', '--', '.', ...NOT_PART_OF_PATCH], { cwd: worktree, stdio: 'ignore' });
+    } catch {
+      /* див. вище */
+    }
     // від стартового коміту: якщо агент сам зробив git commit, `--cached` без бази віддав би порожній патч (t-05, спроба 2 кроку 04)
     return execFileSync('git', ['diff', '--cached', ...(startRev ? [startRev] : []), '--', '.', ...NOT_PART_OF_PATCH], { cwd: worktree, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   } catch {
