@@ -1,0 +1,37 @@
+{
+  "task_id": "c-01",
+  "agent_path": "claude -p (dontAsk, allowlist, worktree)",
+  "artifact_dir": "docs/lab4/traces/change-run/c-01-1796214452152",
+  "started_at": "2026-12-02T12:27:32.152Z",
+  "ended_at": "2026-12-02T12:27:47.600Z",
+  "duration_s": 15.4,
+  "exit_status": "ok",
+  "exit_code": 0,
+  "acceptance": [
+    {
+      "cmd": "npm run compile",
+      "exit": 0
+    },
+    {
+      "cmd": "npx mocha --grep \"issue 137\" --reporter json | node -e \"const r=JSON.parse(require('fs').readFileSync(0,'utf8'));process.exit(r.stats.passes===2&&r.stats.failures===0?0:1)\"",
+      "exit": 0
+    },
+    {
+      "cmd": "test \"$(git diff --name-only HEAD)\" = \"src/breaker/SamplingBreaker.ts\"",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": "bd57d41c-ae8b-4c3e-a8f9-369480b9a148",
+  "input_tokens": 10,
+  "output_tokens": 745,
+  "cache_creation_input_tokens": 6336,
+  "cache_read_input_tokens": 149333,
+  "cost_usd_estimate": 0.0639626,
+  "num_turns": 6,
+  "agent_subtype": "success",
+  "terminal_reason": "completed",
+  "trace_id": "bd57d41cae8b4c3ea8f9369480b9a148",
+  "trace_id_source": "session_id",
+  "gates": {}
+}
