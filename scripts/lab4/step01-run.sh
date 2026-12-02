@@ -5,7 +5,7 @@
 #   bash ~/sentari/scripts/lab4/step01-run.sh verify    # етап 2: у дифі лише тести, набір зелений
 #   bash ~/sentari/scripts/lab4/step01-run.sh coverage  # покриття c8 (nyc проєкту на ESM не працює)
 #
-# Журнал: ~/lab4-step01-output/<режим>.log (дослівно, з кодами виходу). Нічого не встановлюється.
+# Журнал: ~/lab4-step01-output/<режим>.log (дослівно, з кодами виходу). Лише режим coverage завантажує c8 через npx.
 set -u
 
 MODE="${1:-observe}"
